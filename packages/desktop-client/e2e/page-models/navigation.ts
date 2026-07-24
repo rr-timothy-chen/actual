@@ -122,7 +122,9 @@ export class Navigation {
 
     await payeesLink.click();
 
-    return new PayeesPage(this.page);
+    const payeesPage = new PayeesPage(this.page);
+    await payeesPage.waitFor();
+    return payeesPage;
   }
 
   async goToBankSyncPage() {
@@ -135,7 +137,9 @@ export class Navigation {
 
     await bankSyncLink.click();
 
-    return new BankSyncPage(this.page);
+    const bankSyncPage = new BankSyncPage(this.page);
+    await bankSyncPage.waitFor();
+    return bankSyncPage;
   }
 
   async goToSettingsPage() {
